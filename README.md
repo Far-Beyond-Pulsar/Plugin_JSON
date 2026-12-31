@@ -24,4 +24,5 @@ at `plugins/vendor/json`, and it builds only there:
 cargo test -p json_plugin
 ```
 
-The plugin is licensed under MPL-2.0. The icon is the JJPWRGEM axolotl.
+The plugin is licensed under MPL-2.0. The icon is the JJPWRGEM axolotl, under JJPWRGEM's MIT license
+(`LICENSE-JJPWRGEM`).
