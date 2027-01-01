@@ -17,7 +17,7 @@ Pulsar looks for `jjp` on `PATH`. You can also set its path in the language serv
 
 ## How it works
 
-`jjp.toml` describes the language server, and `src/lib.rs` registers the language. Pulsar-Native vendors this repository
+`jjp.toml` describes the language server and the languages it serves. Pulsar-Native vendors this repository
 at `plugins/vendor/json`, and it builds only there:
 
 ```
