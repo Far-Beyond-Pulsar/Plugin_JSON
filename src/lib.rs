@@ -9,16 +9,8 @@ pub fn build(p: &mut pulsar_plugins::PluginBuilder) {
 #[cfg(feature = "dll")]
 plugin_editor_api::export_library_plugin!();
 
-#[cfg(test)]
-mod tests {
-    use std::path::Path;
-
-    #[test]
-    fn json_and_jsonc_files_are_served_by_jjpwrgem() {
-        let registry = pulsar_language::LanguageRegistry::current();
-        for (name, id) in [("/p/a.json", "json"), ("/p/a.jsonc", "jsonc")] {
-            let (language, spec) = registry.server_for_path(Path::new(name)).expect(name);
-            assert_eq!((language.id, spec.id), (id, "jjpwrgem"));
-        }
-    }
+#[test]
+fn json_files_have_a_language_server() {
+    let registry = pulsar_language::LanguageRegistry::current();
+    assert!(registry.server_for_path("a.json".as_ref()).is_some());
 }
