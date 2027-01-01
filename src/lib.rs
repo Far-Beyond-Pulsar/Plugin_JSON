@@ -3,7 +3,7 @@
 pulsar_plugins::installed!("pulsar-plugin.toml", build);
 
 pub fn build(p: &mut pulsar_plugins::PluginBuilder) {
-    pulsar_language::language_server_file!(p, "../jjp.toml");
+    pulsar_language::language_server_file!(p, "../jjp.toml", settings: "../jjp-settings.schema.json");
 }
 
 #[cfg(feature = "dll")]
