@@ -1,0 +1,22 @@
+[package]
+name = "json_plugin"
+license = "MPL-2.0"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "JSON and JSONC editor tools, via JJPWRGEM JSON Parser With Really Good Error Messages"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[features]
+# The plugin as a library of its own, loaded by the editor from plugins/editor.
+dll = ["dep:plugin_editor_api", "plugin_editor_api/editor", "plugin_editor_api/shared-dylibs"]
+
+[dependencies]
+plugin_editor_api = { workspace = true, optional = true }
+pulsar_language = { workspace = true }
+pulsar_plugins = { workspace = true }
+
+[lints]
+workspace = true

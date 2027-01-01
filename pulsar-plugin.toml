@@ -1,0 +1,8 @@
+id = "pulsar.json"
+name = "JSON by JJPWRGEM"
+description = "JSON and JSONC with really good error messages, an outline and formatting. Needs jjp: https://github.com/20jasper/JJPWRGEM#installation"
+icon = "icon.png"
+enabled_by_default = false
+requires = []
+root = "json_plugin"
+editor_only = true
