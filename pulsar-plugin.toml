@@ -8,13 +8,13 @@ root = "json_plugin"
 editor_only = true
 
 [[links]]
-label = "Install jjp"
-url = "https://github.com/20jasper/JJPWRGEM/blob/main/readme.md#installation"
+label = "Homepage"
+url = "https://github.com/20jasper/JJPWRGEM"
 
 [[links]]
-label = "Features"
+label = "Docs"
 url = "https://github.com/20jasper/JJPWRGEM/blob/main/crates/lsp/readme.md"
 
 [[links]]
-label = "GitHub"
-url = "https://github.com/20jasper/JJPWRGEM"
+label = "Install jjp"
+url = "https://github.com/20jasper/JJPWRGEM/blob/main/readme.md#installation"
