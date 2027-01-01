@@ -1,6 +1,7 @@
 id = "pulsar.json"
 name = "JSON by JJPWRGEM"
 description = "JSON and JSONC with really good error messages, an outline and formatting. Needs jjp from github.com/20jasper/JJPWRGEM"
+icon = "icon.png"
 # On by default once the editor can download jjp (Pulsar-Native #3820).
 enabled_by_default = false
 requires = []

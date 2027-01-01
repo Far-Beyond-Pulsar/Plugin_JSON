@@ -3,11 +3,6 @@
 pulsar_plugins::installed!("pulsar-plugin.toml", build);
 
 pub fn build(p: &mut pulsar_plugins::PluginBuilder) {
-    p.add(pulsar_plugins::PluginIcon {
-        origin: p.origin(),
-        format: pulsar_plugins::IconFormat::Png,
-        bytes: include_bytes!("../icon.png"),
-    });
     pulsar_language::language_server_file!(p, "../jjp.toml");
 }
 
