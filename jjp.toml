@@ -1,6 +1,9 @@
 name = "jjpwrgem"
 program = "jjp"
 args = ["lsp"]
+github = "20jasper/JJPWRGEM"
+tag = "jjpwrgem-v{version}"
+asset = { windows = "jjpwrgem-{target}.zip", other = "jjpwrgem-{target}.tar.xz" }
 
 [languages.json]
 label = "JSON"
