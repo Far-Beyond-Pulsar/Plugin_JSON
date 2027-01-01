@@ -4,7 +4,7 @@ license = "MPL-2.0"
 version = "0.1.0"
 edition = "2024"
 publish = false
-description = "JSON as a source language (pulsar.json), with JJPWRGEM as its language server."
+description = "JSON and JSONC editor tools, via JJPWRGEM JSON Parser With Really Good Error Messages"
 
 [lib]
 crate-type = ["cdylib", "rlib"]
