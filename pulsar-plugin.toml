@@ -1,20 +1,11 @@
 id = "pulsar.json"
 name = "JSON by JJPWRGEM"
-description = "JSON and JSONC with really good error messages, an outline and formatting."
+description = "An RFC 8259 compliant JSON language server and formatter!"
+homepage = "https://github.com/20jasper/JJPWRGEM"
+documentation = "https://github.com/20jasper/JJPWRGEM/blob/main/crates/lsp/readme.md"
+issues = "https://github.com/Far-Beyond-Pulsar/Plugin_JSON/issues"
 icon = "icon.png"
 enabled_by_default = true
 requires = []
 root = "json_plugin"
 editor_only = true
-
-[[links]]
-label = "Homepage"
-url = "https://github.com/20jasper/JJPWRGEM"
-
-[[links]]
-label = "Docs"
-url = "https://github.com/20jasper/JJPWRGEM/blob/main/crates/lsp/readme.md"
-
-[[links]]
-label = "Install jjp"
-url = "https://github.com/20jasper/JJPWRGEM/blob/main/readme.md#installation"
