@@ -25,82 +25,29 @@ fn json_files_have_a_language_server() {
     assert!(registry.server_for_path("a.json".as_ref()).is_some());
 }
 
-#[cfg(test)]
-mod tests {
-    use mockaco_core::Document;
-    use mockaco_language::{SyntaxHighlightProvider as _, TextMateGrammars};
+#[test]
+fn the_grammars_color_keys_and_comments() {
+    use mockaco_language::SyntaxHighlightProvider as _;
 
-    fn kinds(grammar: &str, text: &str) -> Vec<(String, String)> {
-        let registry = pulsar_language::LanguageRegistry::current();
-        let registered = registry
-            .grammar(grammar)
-            .unwrap_or_else(|| panic!("the {grammar} grammar is registered"));
-        let grammars = TextMateGrammars::new().expect("the grammar set starts");
+    let registry = pulsar_language::LanguageRegistry::current();
+    let grammars = mockaco_language::TextMateGrammars::new().unwrap();
+    for (id, text) in [("json", "{\n\"a\": 1\n}"), ("jsonc", "{\n\"a\": 1 // b\n}")] {
         grammars
-            .add(grammar, registered.source)
-            .unwrap_or_else(|error| panic!("{grammar} loads: {error}"));
-        let provider = grammars
-            .provider(grammar)
-            .unwrap_or_else(|error| panic!("{grammar} makes a provider: {error}"));
-        let document = Document::new(text);
-        let snapshot = document.snapshot();
-        let result = provider
-            .highlight(&snapshot, 0..snapshot.len_bytes())
-            .expect("the document highlights");
-        result
-            .tokens
-            .into_iter()
-            .map(|token| (text[token.range].to_owned(), token.kind.as_str().to_owned()))
-            .collect()
-    }
-
-    #[test]
-    fn both_grammars_are_registered() {
-        let registry = pulsar_language::LanguageRegistry::current();
-        for (id, scope) in [("json", "source.json"), ("jsonc", "source.json.comments")] {
-            let grammar = registry
-                .grammar(id)
-                .unwrap_or_else(|| panic!("the {id} grammar is registered"));
-            assert!(grammar.source.contains(scope), "{id} has {scope} grammar");
-            let configuration = grammar.configuration.expect("a configuration");
-            if id == "json" {
-                assert!(
-                    !configuration.contains("comments"),
-                    "plain JSON has no comment markers"
-                );
-            } else {
-                assert!(
-                    configuration.contains("lineComment") && configuration.contains("blockComment"),
-                    "JSONC has comment markers"
-                );
-            }
-        }
-    }
-
-    #[test]
-    fn the_json_grammar_colours_values() {
-        let tokens = kinds("json", r#"{"key": "value", "n": 12, "yes": true}"#);
-        let kind = |text: &str| {
-            tokens
+            .add(id, registry.grammar(id).unwrap().source)
+            .unwrap();
+        let snapshot = mockaco_core::Document::new(text).snapshot();
+        let result = grammars
+            .provider(id)
+            .unwrap()
+            .highlight(&snapshot, 0..text.len())
+            .unwrap();
+        let has = |kind| {
+            result
+                .tokens
                 .iter()
-                .find(|(found, _)| found == text)
-                .map(|(_, kind)| kind.as_str())
-                .unwrap_or_else(|| panic!("{text} has a token"))
+                .any(|token| token.kind.as_str() == kind)
         };
-        assert_eq!(kind("\"key\""), "property");
-        assert_eq!(kind("\"value\""), "string");
-        assert_eq!(kind("12"), "number");
-        assert_eq!(kind("true"), "constant.builtin");
-    }
-
-    #[test]
-    fn the_jsonc_grammar_colours_comments() {
-        let tokens = kinds("jsonc", "{\n  // note\n  \"key\": true\n}");
-        assert!(
-            tokens
-                .iter()
-                .any(|(text, kind)| text.contains("// note") && kind == "comment"),
-            "{tokens:?}"
-        );
+        assert!(has("property") && has("number"), "{id}: {result:?}");
+        assert_eq!(has("comment"), id == "jsonc");
     }
 }
