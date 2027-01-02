@@ -1,6 +1,8 @@
 [package]
 name = "json_plugin"
 license = "MPL-2.0"
+authors = ["Jacob Asper <jacobasper191@gmail.com>"]
+repository = "https://github.com/Far-Beyond-Pulsar/Plugin_JSON"
 version = "0.1.0"
 edition = "2024"
 publish = false
