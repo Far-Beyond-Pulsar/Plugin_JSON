@@ -2,6 +2,10 @@
 
 Edit `.json` and `.jsonc` files in the Pulsar editor with help from a language server. The plugin connects the editor to [JJPWRGEM](https://github.com/20jasper/JJPWRGEM#readme), which gives readable error messages, an outline of the file and formatting.
 
+![expected colon after key](error.png)
+
+![insert the missing colon](fix.png)
+
 ## Get started
 
 1. [Install `jjp`](https://github.com/20jasper/JJPWRGEM/blob/main/readme.md#installation), the program that JJPWRGEM provides.
@@ -19,7 +23,7 @@ The [settings of the language server](https://github.com/20jasper/JJPWRGEM/blob/
 ## What you need
 
 - The Pulsar editor. The plugin is a tool for the editor only, so games do not include it.
-- `jjp` on your `PATH` or in the `bin` folder of Cargo. If it is somewhere else, set its path in the settings. The plugin does not download it.
+- `jjp` on your `PATH` or in the `bin` folder of Cargo. If it is somewhere else, set its path in the settings.
 
 ## For developers
 

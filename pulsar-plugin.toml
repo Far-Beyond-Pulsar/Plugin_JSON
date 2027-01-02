@@ -1,6 +1,9 @@
 id = "pulsar.json"
 name = "JSON by JJPWRGEM"
 description = "JSON and JSONC with really good error messages, an outline and formatting."
+homepage = "https://github.com/20jasper/JJPWRGEM"
+documentation = "https://github.com/20jasper/JJPWRGEM/blob/main/crates/lsp/readme.md"
+issues = "https://github.com/20jasper/JJPWRGEM/issues"
 icon = "icon.png"
 enabled_by_default = true
 requires = []
