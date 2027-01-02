@@ -5,6 +5,8 @@ args = ["lsp"]
 [download]
 github = "20jasper/JJPWRGEM"
 tag = "jjpwrgem-v{version}"
+# The first release with `lsp --print-config-schema`.
+min_version = "0.9.0"
 asset = "jjpwrgem-{target}.tar.xz"
 asset_for = { windows = "jjpwrgem-{target}.zip" }
 
