@@ -8,8 +8,11 @@ asset = { windows = "jjpwrgem-{target}.zip", other = "jjpwrgem-{target}.tar.xz" 
 [languages.json]
 label = "JSON"
 extensions = ["json"]
+grammar = "grammars/JSON.tmLanguage.json"
+configuration = "grammars/json-language-configuration.json"
 
 [languages.jsonc]
 label = "JSON with Comments"
 extensions = ["jsonc"]
-highlight = "json"
+grammar = "grammars/JSONC.tmLanguage.json"
+configuration = "grammars/jsonc-language-configuration.json"
