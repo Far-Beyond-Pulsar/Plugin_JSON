@@ -20,5 +20,9 @@ plugin_editor_api = { workspace = true, optional = true }
 pulsar_language = { workspace = true }
 pulsar_plugins = { workspace = true }
 
+[dev-dependencies]
+mockaco-core = { workspace = true }
+mockaco-language = { workspace = true }
+
 [lints]
 workspace = true
